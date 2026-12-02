@@ -11,6 +11,7 @@
   <script type="application/json" id="weglot-data">{"allLanguageUrls":{"fr":"https://www.bazil.fr/","en":"https://en.bazil.fr/"},"originalCanonicalUrl":"https://www.bazil.fr/","originalPath":"/","settings":{"auto_switch":true,"auto_switch_fallback":null,"category":3,"custom_settings":{"button_style":{"with_name":false,"full_name":false,"is_dropdown":false,"with_flags":false,"flag_type":"rectangle_mat","custom_css":""},"switchers":[{"style":{"with_name":true,"full_name":false,"is_dropdown":false,"with_flags":false,"flag_type":"rectangle_mat","custom_css":""},"location":[]}],"translate_search":false,"loading_bar":true,"hide_switcher":false,"translate_images":false,"subdomain":false,"wait_transition":true},"deleted_at":null,"dynamics":[],"excluded_blocks":[],"excluded_paths":[{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/projet/jardin-sauvage"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/photos/stand-up"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/projet/vacarme"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/wp-admin"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/design-old"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/photos/un-ete-au-havre"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/photos/jameldebbouze"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/photos-old"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/photos/i-will-survive"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/photos/portraits"},{"excluded_languages":[],"language_button_displayed":false,"type":"CONTAIN","value":"/mentions-legales"}],"external_enabled":false,"host":"www.bazil.fr","is_dns_set":false,"is_https":true,"language_from":"fr","language_from_custom_flag":null,"language_from_custom_name":null,"languages":[{"connect_host_destination":{"is_dns_set":true,"created_on_aws":1653404678,"host":"en.bazil.fr"},"custom_code":null,"custom_flag":null,"custom_local_name":null,"custom_name":null,"enabled":true,"language_to":"en"}],"media_enabled":false,"page_views_enabled":false,"technology_id":13,"technology_name":"Webflow","translation_engine":3,"url_type":"SUBDOMAIN","versions":{"translation":1665162634,"slugTranslation":1653326339}}}</script>
   <script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></script>
   
+  <link rel="stylesheet" href="mobile-nav.css">
 </head>
 
 <body>
@@ -1708,28 +1709,29 @@
   </style>
   <!-- ===== Hero fixes: same-page links + responsive layout ===== -->
   <style>
-    /* Desktop: keep the greeting above the photo */
+    /* All sizes: greeting above the photo, photo always black & white */
     .intro__text { position: relative; z-index: 5; }
-    /* The template hid the greeting on short laptop screens; keep it visible */
     .intro__text.is--first { display: block !important; }
+    .intro__photo { filter: grayscale(1) contrast(1.05) !important; -webkit-filter: grayscale(1) contrast(1.05) !important; }
 
-    /* Tablet + phone: stack greeting, titles, photo and buttons in normal flow */
-    @media only screen and (max-width: 991px) {
-      .section.is--intro { height: auto !important; min-height: 0 !important; padding: 104px 0 48px !important; overflow: hidden; }
+    /* Stacked layout: phones, tablets, and any portrait (tall) window.
+       Greeting, titles, photo and buttons flow top to bottom with no empty gaps. */
+    @media only screen and (max-width: 991px), only screen and (orientation: portrait) {
+      .section.is--intro { height: auto !important; min-height: 0 !important; padding: 96px 0 48px !important; overflow: hidden; }
+      .is--intro { transform: none !important; }
       .container-xl.is--intro { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
       .intro__content-wrapper { margin-top: 0 !important; width: 100%; transform: none !important; }
-      /* Titles scale with screen width and stay on one line */
+      .intro__text { font-size: clamp(16px, 2.6vw, 24px) !important; line-height: 1.4; max-width: 100%; padding: 0 16px; text-align: center; white-space: normal !important; margin: 0 0 8px !important; }
       .intro__link, .intro__link-web, .intro__link-photo { font-size: 11.5vw !important; line-height: 1.05 !important; white-space: nowrap !important; }
       .heading-outline, .intro__title, .heading-xl { font-size: 11.5vw !important; line-height: 1.05 !important; height: auto !important; width: 100% !important; text-align: center !important; }
       .heading-outline__wrapper { width: 100% !important; }
-      .intro__text { font-size: 18px !important; line-height: 1.4; max-width: 100%; padding: 0 16px; text-align: center; white-space: normal !important; margin-left: 0 !important; margin-right: 0 !important; }
       .intro__photo {
         position: relative !important;
         top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
-        width: min(78vw, 460px) !important;
+        width: min(80vw, 560px) !important;
         height: auto !important;
         max-height: none !important;
-        margin: 28px auto 0 !important;
+        margin: 8px auto 0 !important;
         object-fit: contain !important;
         display: block;
         z-index: 1 !important;
@@ -1737,25 +1739,43 @@
       .intro__buttons {
         position: relative !important;
         bottom: auto !important; left: auto !important; right: auto !important;
-        margin-top: 28px !important;
+        margin-top: 24px !important;
         width: 100%;
         display: flex !important;
+        flex-direction: row !important;
         flex-wrap: wrap;
         justify-content: center;
+        align-items: center !important;
         gap: 12px;
+        padding: 0 16px;
       }
-    }
-
-    /* Experience: stack the intro line above the timeline on tablet and phone */
-    @media only screen and (max-width: 991px) {
+      /* Smaller buttons on small screens */
+      .intro__buttons .w-button {
+        font-size: 15px !important;
+        line-height: 1.2 !important;
+        padding: 12px 22px !important;
+        min-width: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        transform: none !important;
+        flex: 0 0 auto !important;
+        max-width: 100% !important;
+      }
+      /* One pair of buttons, side by side, sized to their text */
+      .intro__buttons .no--mobile { display: none !important; }
+      .intro__buttons .cta__mobile { display: inline-block !important; }
+      /* Experience: stack the intro line above the timeline */
       .experience-content { grid-template-columns: 1fr !important; gap: 32px !important; }
       .experience-description { max-width: none !important; }
       .experience-timeline { padding-left: 32px !important; }
     }
 
     @media only screen and (max-width: 479px) {
-      .section.is--intro { padding-top: 88px !important; }
+      .section.is--intro { padding-top: 84px !important; }
       .intro__photo { width: 88vw !important; margin-top: 4px !important; }
+      .intro__buttons { gap: 10px; }
+      .intro__buttons .w-button { font-size: 13px !important; padding: 10px 16px !important; }
     }
   </style>
   <script>
@@ -1787,12 +1807,14 @@
         window.addEventListener('hashchange', function () { curtain.style.display = 'none'; });
       }
 
-      // 2) Desktop: size the photo so it starts below the greeting instead of covering it.
+      // 2) Wide landscape screens: size the photo so it starts below the greeting.
+      var stacked = window.matchMedia('(max-width: 991px), (orientation: portrait)');
       var text = hero.querySelector('.intro__text');
       var photo = hero.querySelector('.intro__photo');
+      var props = ['top', 'height', 'width', 'max-width', 'left', 'right', 'margin-left', 'margin-right'];
       function fitPhoto() {
         if (!text || !photo) return;
-        if (window.innerWidth < 992) { photo.style.removeProperty('height'); photo.style.removeProperty('width'); photo.style.removeProperty('top'); return; }
+        if (stacked.matches) { props.forEach(function (p) { photo.style.removeProperty(p); }); return; }
         var box = photo.offsetParent || hero;
         var boxRect = box.getBoundingClientRect();
         var textRect = text.getBoundingClientRect();
@@ -1814,6 +1836,7 @@
       window.addEventListener('resize', fitPhoto);
     })();
   </script>
+  <script src="mobile-nav.js"></script>
 </body>
 
 </html>
