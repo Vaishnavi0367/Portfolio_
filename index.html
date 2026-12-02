@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous">
   <title>Vaishnavi Solanki - Product Designer &amp; Problem Solver </title>
   <link href="https://cdn.prod.website-files.com/61dd9ddd76c6a058a47a4c57/css/bazil-2022.48409354a.min.css" rel="stylesheet" type="text/css">
@@ -281,7 +282,7 @@
           alt="Photo portrait of Vaishnavi Solanki"
           class="intro__photo">
         <div class="intro__buttons"><a data-w-id="834dc21c-d0d4-4d70-58cb-b9f497c3da30" href="#work"
-            class="cta__mobile inner--link w-button">You need adesigner</a><a
+            class="cta__mobile inner--link w-button">You need a designer</a><a
             data-w-id="24eb596e-c75f-710a-88cc-c0867ddddfc4" href="Vaishnavi__.pdf" download
             class="cta__mobile is--ghost inner--link w-button">Download my resume</a><a
             data-w-id="dcd55a3d-d607-333d-57a0-046353cdf060"
@@ -1705,6 +1706,114 @@
       }
     }
   </style>
+  <!-- ===== Hero fixes: same-page links + responsive layout ===== -->
+  <style>
+    /* Desktop: keep the greeting above the photo */
+    .intro__text { position: relative; z-index: 5; }
+    /* The template hid the greeting on short laptop screens; keep it visible */
+    .intro__text.is--first { display: block !important; }
+
+    /* Tablet + phone: stack greeting, titles, photo and buttons in normal flow */
+    @media only screen and (max-width: 991px) {
+      .section.is--intro { height: auto !important; min-height: 0 !important; padding: 104px 0 48px !important; overflow: hidden; }
+      .container-xl.is--intro { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
+      .intro__content-wrapper { margin-top: 0 !important; width: 100%; transform: none !important; }
+      /* Titles scale with screen width and stay on one line */
+      .intro__link, .intro__link-web, .intro__link-photo { font-size: 11.5vw !important; line-height: 1.05 !important; white-space: nowrap !important; }
+      .heading-outline, .intro__title, .heading-xl { font-size: 11.5vw !important; line-height: 1.05 !important; height: auto !important; width: 100% !important; text-align: center !important; }
+      .heading-outline__wrapper { width: 100% !important; }
+      .intro__text { font-size: 18px !important; line-height: 1.4; max-width: 100%; padding: 0 16px; text-align: center; white-space: normal !important; margin-left: 0 !important; margin-right: 0 !important; }
+      .intro__photo {
+        position: relative !important;
+        top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
+        width: min(78vw, 460px) !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 28px auto 0 !important;
+        object-fit: contain !important;
+        display: block;
+        z-index: 1 !important;
+      }
+      .intro__buttons {
+        position: relative !important;
+        bottom: auto !important; left: auto !important; right: auto !important;
+        margin-top: 28px !important;
+        width: 100%;
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+    }
+
+    /* Experience: stack the intro line above the timeline on tablet and phone */
+    @media only screen and (max-width: 991px) {
+      .experience-content { grid-template-columns: 1fr !important; gap: 32px !important; }
+      .experience-description { max-width: none !important; }
+      .experience-timeline { padding-left: 32px !important; }
+    }
+
+    @media only screen and (max-width: 479px) {
+      .section.is--intro { padding-top: 88px !important; }
+      .intro__photo { width: 88vw !important; margin-top: 4px !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      var hero = document.querySelector('.section.is--intro');
+      if (!hero) return;
+
+      // 1) Same-page links in the hero: scroll instead of running the page-change curtain,
+      //    which would stay closed because no new page loads.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a || !hero.contains(a)) return;
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) === '#') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          var target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.replaceState(null, '', href);
+        } else if (a.hasAttribute('download')) {
+          // Let the browser download the file, but skip the curtain animation.
+          e.stopImmediatePropagation();
+        }
+      }, true);
+
+      // Safety net: if the curtain ever opens without a page change, hide it again.
+      var curtain = document.querySelector('.black-curtain_transition');
+      if (curtain) {
+        window.addEventListener('hashchange', function () { curtain.style.display = 'none'; });
+      }
+
+      // 2) Desktop: size the photo so it starts below the greeting instead of covering it.
+      var text = hero.querySelector('.intro__text');
+      var photo = hero.querySelector('.intro__photo');
+      function fitPhoto() {
+        if (!text || !photo) return;
+        if (window.innerWidth < 992) { photo.style.removeProperty('height'); photo.style.removeProperty('width'); photo.style.removeProperty('top'); return; }
+        var box = photo.offsetParent || hero;
+        var boxRect = box.getBoundingClientRect();
+        var textRect = text.getBoundingClientRect();
+        var scale = box.offsetHeight ? boxRect.height / box.offsetHeight : 1;
+        var m = window.getComputedStyle(text).transform, ty = 0;
+        if (m && m !== 'none') { var v = m.match(/-?[0-9.]+(?:e-?[0-9]+)?/g); if (v) ty = parseFloat(v.length === 6 ? v[5] : v[13]) || 0; }
+        var top = Math.max(0, (textRect.bottom - ty * scale - boxRect.top) / scale + 20);
+        var h = Math.max(240, box.offsetHeight - top);
+        photo.style.setProperty('top', 'auto', 'important');
+        photo.style.setProperty('height', h + 'px', 'important');
+        photo.style.setProperty('width', 'auto', 'important');
+        photo.style.setProperty('max-width', 'none', 'important');
+        photo.style.setProperty('left', '0', 'important');
+        photo.style.setProperty('right', '0', 'important');
+        photo.style.setProperty('margin-left', 'auto', 'important');
+        photo.style.setProperty('margin-right', 'auto', 'important');
+      }
+      window.addEventListener('load', function () { fitPhoto(); [600, 1500, 3000, 5000].forEach(function (t) { setTimeout(fitPhoto, t); }); });
+      window.addEventListener('resize', fitPhoto);
+    })();
+  </script>
 </body>
 
 </html>
