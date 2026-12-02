@@ -1722,13 +1722,16 @@
       .container-xl.is--intro { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
       .intro__content-wrapper { margin-top: 0 !important; width: 100%; transform: none !important; }
       .intro__text { font-size: clamp(16px, 2.6vw, 24px) !important; line-height: 1.4; max-width: 100%; padding: 0 16px; text-align: center; white-space: normal !important; margin: 0 0 8px !important; }
-      .intro__link, .intro__link-web, .intro__link-photo { font-size: 11.5vw !important; line-height: 1.05 !important; white-space: nowrap !important; }
-      .heading-outline, .intro__title, .heading-xl { font-size: 11.5vw !important; line-height: 1.05 !important; height: auto !important; width: 100% !important; text-align: center !important; }
-      .heading-outline__wrapper { width: 100% !important; }
+      .intro__link, .intro__link-web, .intro__link-photo { font-size: 11.5vw !important; line-height: 1.15 !important; white-space: nowrap !important; }
+      .heading-outline, .intro__title, .heading-xl { font-size: 11.5vw !important; line-height: 1.15 !important; height: auto !important; width: 100% !important; text-align: center !important; }
+      .heading-outline__wrapper { width: 100% !important; height: auto !important; margin: 0 !important; }
+      /* The template pulls the title lines together with negative margins; undo that so they never overlap */
+      .intro__title, .heading-xl { margin: 0 !important; }
+      .heading-outline__wrapper + .heading-outline__wrapper { margin-top: 0.12em !important; }
       .intro__photo {
         position: relative !important;
         top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
-        width: min(80vw, 560px) !important;
+        width: min(46vw, 380px) !important;
         height: auto !important;
         max-height: none !important;
         margin: 8px auto 0 !important;
@@ -1769,11 +1772,15 @@
       .experience-content { grid-template-columns: 1fr !important; gap: 32px !important; }
       .experience-description { max-width: none !important; }
       .experience-timeline { padding-left: 32px !important; }
+      /* Dots sit on the line: line is at 5px, dot is 10px wide, content starts 32px in */
+      .timeline-marker { left: -32px !important; }
+      .timeline-header { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
+      .timeline-date { min-width: 0 !important; text-align: left !important; }
     }
 
     @media only screen and (max-width: 479px) {
       .section.is--intro { padding-top: 84px !important; }
-      .intro__photo { width: 88vw !important; margin-top: 4px !important; }
+      .intro__photo { width: 66vw !important; margin-top: 12px !important; }
       .intro__buttons { gap: 10px; }
       .intro__buttons .w-button { font-size: 13px !important; padding: 10px 16px !important; }
     }
