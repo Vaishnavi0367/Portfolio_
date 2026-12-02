@@ -243,9 +243,9 @@
         <img src="Logo.svg" alt="Vaish logo" class="site-header__logo-img">
       </a>
       <nav class="site-header__nav">
+        <a href="#experience" class="site-header__link">About</a>
         <a href="#work" class="site-header__link">Design</a>
         <a href="#writing" class="site-header__link">Writing</a>
-        <a href="#experience" class="site-header__link">About</a>
       </nav>
       <div class="site-header__utils">
         <a href="mailto:solankivaish22@gmail.com" class="site-header__cta">solankivaish22@gmail.com</a>
@@ -1717,10 +1717,10 @@
     /* Stacked layout: phones, tablets, and any portrait (tall) window.
        Greeting, titles, photo and buttons flow top to bottom with no empty gaps. */
     @media only screen and (max-width: 991px), only screen and (orientation: portrait) {
-      .section.is--intro { height: auto !important; min-height: 0 !important; padding: 96px 0 48px !important; overflow: hidden; }
+      .section.is--intro { height: auto !important; min-height: 0 !important; padding: 32px 0 40px !important; overflow: hidden; }
       .is--intro { transform: none !important; }
-      .container-xl.is--intro { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
-      .intro__content-wrapper { margin-top: 0 !important; width: 100%; transform: none !important; }
+      .container-xl.is--intro { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; gap: 0 !important; row-gap: 0 !important; }
+      .intro__content-wrapper { margin-top: 0 !important; margin-bottom: 0 !important; width: 100%; transform: none !important; }
       .intro__text { font-size: clamp(16px, 2.6vw, 24px) !important; line-height: 1.4; max-width: 100%; padding: 0 16px; text-align: center; white-space: normal !important; margin: 0 0 8px !important; }
       .intro__link, .intro__link-web, .intro__link-photo { font-size: 11.5vw !important; line-height: 1.15 !important; white-space: nowrap !important; }
       .heading-outline, .intro__title, .heading-xl { font-size: 11.5vw !important; line-height: 1.15 !important; height: auto !important; width: 100% !important; text-align: center !important; }
@@ -1735,14 +1735,17 @@
         height: auto !important;
         max-height: none !important;
         margin: 8px auto 0 !important;
-        object-fit: contain !important;
+        /* The photo file has an empty band above the head (16% of its height); crop it off */
+        aspect-ratio: 729 / 650;
+        object-fit: cover !important;
+        object-position: 50% 100% !important;
         display: block;
         z-index: 1 !important;
       }
       .intro__buttons {
         position: relative !important;
-        bottom: auto !important; left: auto !important; right: auto !important;
-        margin-top: 24px !important;
+        top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
+        margin-top: 16px !important;
         width: 100%;
         display: flex !important;
         flex-direction: row !important;
@@ -1779,7 +1782,7 @@
     }
 
     @media only screen and (max-width: 479px) {
-      .section.is--intro { padding-top: 84px !important; }
+      .section.is--intro { padding-top: 28px !important; }
       .intro__photo { width: 66vw !important; margin-top: 12px !important; }
       .intro__buttons { gap: 10px; }
       .intro__buttons .w-button { font-size: 13px !important; padding: 10px 16px !important; }
