@@ -473,25 +473,26 @@
       <style>
         .built-section { padding: 112px 0; background: #fff; border-top: 1px solid #e5e5e5; font-family: 'Inter', sans-serif; overflow: hidden; }
         .built-section .work-header { margin-bottom: 72px; }
-        .built-stack { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 32px; perspective: 1400px; }
-        .built-card { flex: 1 1 170px; max-width: 240px; text-align: center; text-decoration: none; color: inherit; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+        .built-viewport { overflow: hidden; padding: 24px 0; }
+        .built-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 0; }
+        .built-viewport.is-sliding .built-stack { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: built-slide var(--time) linear infinite; }
+        .built-viewport.is-sliding:hover .built-stack, .built-viewport.is-sliding:focus-within .built-stack { animation-play-state: paused; }
+        @keyframes built-slide { to { transform: translateX(-50%); } }
+        .built-card { flex: 0 0 240px; box-sizing: border-box; padding: 0 16px; text-align: center; text-decoration: none; color: inherit; }
         .built-tile { display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #0b0b0b; transform: perspective(700px) rotateY(-32deg); box-shadow: 14px 22px 34px rgba(11,11,11,.18); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
         .built-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .built-card:hover .built-tile, .built-card:focus-visible .built-tile { transform: perspective(700px) rotateY(0deg) translateY(-14px) scale(1.06); box-shadow: 0 30px 44px rgba(11,11,11,.24); }
         .built-name { font-family: 'Inter', sans-serif; display: block; margin-top: 28px; font-size: 18px; color: #0b0b0b; }
         .built-desc { font-family: 'Inter', sans-serif; display: block; margin-top: 6px; font-size: 13px; color: #777; }
-        .built-stack.is-piled .built-card { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
-        .built-stack.is-piled .built-name, .built-stack.is-piled .built-desc { opacity: 0; }
-        .built-name, .built-desc { transition: opacity .6s .4s; }
         @media only screen and (max-width: 768px) {
           .built-section { padding: 60px 0; }
-          .built-stack { gap: 36px 16px; }
-          .built-card { flex: 0 0 calc(50% - 8px); }
+          .built-viewport { padding: 8px 0; }
+          .built-card { flex-basis: 190px; padding: 0 10px; }
           .built-tile { transform: none; border-radius: 16px; box-shadow: 0 12px 22px rgba(11,11,11,.16); }
           .built-name { margin-top: 14px; font-size: 16px; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .built-card, .built-tile, .built-name, .built-desc { transition: none; }
+          .built-tile { transition: none; }
         }
       </style>
       <div class="work-container">
@@ -500,6 +501,8 @@
           <h2 class="work-heading">Built with code<span class="brand-dot"></span></h2>
           <span class="title-underline"></span>
         </div>
+      </div>
+      <div class="built-viewport">
         <div class="built-stack">
           <a class="built-card" href="https://claude.ai/artifact/LkrV8moDft8L4MENxFa8Gp" target="_blank" rel="noopener">
             <span class="built-tile"><img src="images/built/meniscus.jpg" alt="" width="800" height="800" loading="lazy"></span>
@@ -530,19 +533,22 @@
       </div>
       <script>
         (function () {
-          var stack = document.querySelector('.built-stack');
-          if (!stack || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var cards = [].slice.call(stack.children);
-          var cx = stack.offsetWidth / 2, cy = cards[0].offsetTop + cards[0].offsetHeight / 2;
-          cards.forEach(function (c, i) {
-            c.style.setProperty('--dx', (cx - c.offsetLeft - c.offsetWidth / 2) + 'px');
-            c.style.setProperty('--dy', (cy - c.offsetTop - c.offsetHeight / 2) + 'px');
-            c.style.setProperty('--r', (i - (cards.length - 1) / 2) * 5 + 'deg');
-          });
-          stack.classList.add('is-piled');
-          new IntersectionObserver(function (entries, io) {
-            if (entries[0].isIntersecting) { stack.classList.remove('is-piled'); io.disconnect(); }
-          }, { threshold: 0.5 }).observe(stack);
+          var view = document.querySelector('.built-viewport');
+          if (!view || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var track = view.firstElementChild;
+          var cards = [].slice.call(track.children);
+          // Repeat the set until one half is wider than the screen, so the loop has no gap.
+          var repeats = Math.max(1, Math.ceil(Math.max(screen.width, window.innerWidth) / (cards.length * cards[0].offsetWidth)));
+          for (var n = 1; n < repeats * 2; n++) {
+            cards.forEach(function (card) {
+              var copy = card.cloneNode(true);
+              copy.setAttribute('aria-hidden', 'true');
+              copy.tabIndex = -1;
+              track.appendChild(copy);
+            });
+          }
+          view.classList.add('is-sliding');
+          view.style.setProperty('--time', (track.scrollWidth / 2 / 45) + 's');
         })();
       </script>
     </section>
