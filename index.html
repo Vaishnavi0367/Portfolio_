@@ -478,12 +478,12 @@
         .built-viewport.is-sliding .built-stack { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: built-slide var(--time) linear infinite; }
         .built-viewport.is-sliding:hover .built-stack, .built-viewport.is-sliding:focus-within .built-stack { animation-play-state: paused; }
         @keyframes built-slide { to { transform: translateX(-50%); } }
-        .built-card { flex: 0 0 240px; box-sizing: border-box; padding: 0 16px; text-align: center; text-decoration: none; color: inherit; }
+        .built-card { flex: 0 0 240px; box-sizing: border-box; padding: 0 16px; font-size: 14px; line-height: 20px; text-align: center; text-decoration: none; color: inherit; }
         .built-tile { display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #0b0b0b; transform: perspective(700px) rotateY(-32deg); box-shadow: 14px 22px 34px rgba(11,11,11,.18); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
         .built-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .built-card:hover .built-tile, .built-card:focus-visible .built-tile { transform: perspective(700px) rotateY(0deg) translateY(-14px) scale(1.06); box-shadow: 0 30px 44px rgba(11,11,11,.24); }
-        .built-name { font-family: 'Inter', sans-serif; display: block; margin-top: 28px; font-size: 18px; color: #0b0b0b; }
-        .built-desc { font-family: 'Inter', sans-serif; display: block; margin-top: 6px; font-size: 13px; color: #777; }
+        .built-name { line-height: 24px; font-family: 'Inter', sans-serif; display: block; margin-top: 28px; font-size: 18px; color: #0b0b0b; }
+        .built-desc { line-height: 18px; font-family: 'Inter', sans-serif; display: block; margin-top: 6px; font-size: 13px; color: #777; }
         @media only screen and (max-width: 768px) {
           .built-section { padding: 60px 0; }
           .built-viewport { padding: 8px 0; }
