@@ -469,6 +469,83 @@
         </div>
       </div>
     </section>
+    <section class="built-section" id="built">
+      <style>
+        .built-section { padding: 112px 0; background: #fff; border-top: 1px solid #e5e5e5; font-family: 'Inter', sans-serif; overflow: hidden; }
+        .built-section .work-header { margin-bottom: 72px; }
+        .built-stack { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 32px; perspective: 1400px; }
+        .built-card { flex: 1 1 170px; max-width: 240px; text-align: center; text-decoration: none; color: inherit; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+        .built-tile { display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #0b0b0b; transform: perspective(700px) rotateY(32deg); box-shadow: -14px 22px 34px rgba(11,11,11,.18); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+        .built-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .built-card:hover .built-tile, .built-card:focus-visible .built-tile { transform: perspective(700px) rotateY(0deg) translateY(-14px) scale(1.06); box-shadow: 0 30px 44px rgba(11,11,11,.24); }
+        .built-name { font-family: 'Inter', sans-serif; display: block; margin-top: 28px; font-size: 18px; color: #0b0b0b; }
+        .built-desc { font-family: 'Inter', sans-serif; display: block; margin-top: 6px; font-size: 13px; color: #777; }
+        .built-stack.is-piled .built-card { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
+        .built-stack.is-piled .built-name, .built-stack.is-piled .built-desc { opacity: 0; }
+        .built-name, .built-desc { transition: opacity .6s .4s; }
+        @media only screen and (max-width: 768px) {
+          .built-section { padding: 60px 0; }
+          .built-stack { gap: 36px 16px; }
+          .built-card { flex: 0 0 calc(50% - 8px); }
+          .built-tile { transform: none; border-radius: 16px; box-shadow: 0 12px 22px rgba(11,11,11,.16); }
+          .built-name { margin-top: 14px; font-size: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .built-card, .built-tile, .built-name, .built-desc { transition: none; }
+        }
+      </style>
+      <div class="work-container">
+        <div class="work-header">
+          <p class="work-eyebrow">— Experiments</p>
+          <h2 class="work-heading">Built with code<span class="brand-dot"></span></h2>
+          <span class="title-underline"></span>
+        </div>
+        <div class="built-stack">
+          <a class="built-card" href="https://claude.ai/artifact/LkrV8moDft8L4MENxFa8Gp" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/meniscus.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Meniscus</span>
+            <span class="built-desc">Liquid glass music player</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/BmN7JwHtuVJ5ALXHWNNNap" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/clearing.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Clearing</span>
+            <span class="built-desc">Rethinking AI chat</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/AZyZUDA4jt7SoNqyKEtSKc" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/404.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">404: Not Found</span>
+            <span class="built-desc">Animated error page</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/MHdwpV4tpqv8a7Fm6Cr3Vn" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/meridian.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Meridian</span>
+            <span class="built-desc">AI portfolio dashboard</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/Mx6sDU8yTm5gXr8FbjvSWy" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/quote-chase.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Quote Chase</span>
+            <span class="built-desc">Arcade game</span>
+          </a>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var stack = document.querySelector('.built-stack');
+          if (!stack || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var cards = [].slice.call(stack.children);
+          var cx = stack.offsetWidth / 2, cy = cards[0].offsetTop + cards[0].offsetHeight / 2;
+          cards.forEach(function (c, i) {
+            c.style.setProperty('--dx', (cx - c.offsetLeft - c.offsetWidth / 2) + 'px');
+            c.style.setProperty('--dy', (cy - c.offsetTop - c.offsetHeight / 2) + 'px');
+            c.style.setProperty('--r', (i - (cards.length - 1) / 2) * 5 + 'deg');
+          });
+          stack.classList.add('is-piled');
+          new IntersectionObserver(function (entries, io) {
+            if (entries[0].isIntersecting) { stack.classList.remove('is-piled'); io.disconnect(); }
+          }, { threshold: 0.5 }).observe(stack);
+        })();
+      </script>
+    </section>
     <section class="writing-section" id="writing">
       <div class="writing-container">
         <div class="writing-header">
