@@ -473,7 +473,7 @@
       <style>
         .built-section { padding: 112px 0; background: #fff; border-top: 1px solid #e5e5e5; font-family: 'Inter', sans-serif; overflow: hidden; }
         .built-section .work-header { margin-bottom: 72px; }
-        .built-viewport { container-type: inline-size; overflow: hidden; width: calc(100% - 160px); max-width: 1340px; margin: 0 auto; padding: 24px 0 56px; }
+        .built-viewport { container-type: inline-size; overflow: hidden; width: calc(100% - 160px); max-width: 1340px; margin: 0 auto; padding: 24px 0 56px; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
         .built-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 0; }
         .built-viewport.is-sliding .built-stack { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: built-slide var(--time) linear infinite; }
         .built-viewport.is-sliding:hover .built-stack, .built-viewport.is-sliding:focus-within .built-stack { animation-play-state: paused; }
