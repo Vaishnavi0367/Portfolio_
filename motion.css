@@ -1,0 +1,162 @@
+/* Shared motion system. Read animation.md before changing anything here. */
+:root {
+  --duration-stagger: 80ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --duration-reveal: 700ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --distance-micro: 4px;
+  --distance-base: 8px;
+  --distance-large: 30px;
+  --scale-medium: 0.97;
+  --blur-medium: 3px;
+  --lift: -6px;
+  --shadow-rest: 0 0 0 rgba(11, 11, 11, 0);
+  --shadow-raised: 0 18px 36px rgba(11, 11, 11, 0.1);
+}
+
+/* ===== Sections are separated by tone and space, never by lines ===== */
+.work-section, .built-section, .experience-section, .writing-section,
+.approach-section, .site-footer, .cs-section.is--rule, .next-section { border-top: 0 !important; border-bottom: 0 !important; }
+.built-section { background: #f5f5f5 !important; }
+.footer-content { border-bottom: 0 !important; }
+.site-footer { background: #f5f5f5; }
+
+/* ===== Header: gains depth once the page scrolls ===== */
+.site-header {
+  border-bottom: 0 !important;
+  box-shadow: var(--shadow-rest);
+  transition: box-shadow var(--duration-medium) var(--ease-smooth-out);
+}
+.site-header.is-scrolled { box-shadow: 0 8px 24px rgba(11, 11, 11, 0.07); }
+
+/* One underline that travels between nav links */
+.site-header__nav { position: relative; }
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100px;
+  height: 2px;
+  background: #ff6b6b;
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--duration-slow) var(--ease-smooth-out), opacity var(--duration-fast) var(--ease-smooth-out);
+}
+
+.site-header.is--open .site-header__menu { animation: motion-drop var(--duration-fast) var(--ease-smooth-out); }
+@keyframes motion-drop { from { opacity: 0; transform: translateY(calc(var(--distance-base) * -1)); } }
+
+/* ===== Scroll reveal (added and removed by motion.js) ===== */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 var(--distance-large);
+  filter: blur(var(--blur-medium));
+}
+[data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms),
+    translate var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms),
+    filter var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms) !important;
+}
+
+/* Case study pages use their own .reveal class: same timing */
+.reveal { transition: opacity var(--duration-reveal) var(--ease-smooth-out), transform var(--duration-reveal) var(--ease-smooth-out); }
+
+/* Accent details draw in after their heading */
+.title-underline { transform-origin: left; }
+[data-reveal].title-underline { scale: 0 1; }
+[data-reveal].title-underline.is-in {
+  scale: 1 1;
+  transition:
+    opacity var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms),
+    translate var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms),
+    scale var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms),
+    filter var(--duration-reveal) var(--ease-smooth-out) var(--reveal-delay, 0ms) !important;
+}
+
+/* ===== Timeline: the line fills as you read ===== */
+.experience-timeline::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #ff6b6b;
+  transform-origin: top;
+  transform: scaleY(var(--timeline-progress, 0));
+}
+.timeline-marker { z-index: 1; transition: scale var(--duration-slow) var(--ease-smooth-out) var(--duration-fast); }
+[data-reveal] .timeline-marker { scale: 0; }
+[data-reveal].is-in .timeline-marker { scale: 1; }
+
+/* ===== Cards ===== */
+.work-card,
+.writing-card,
+.approach-card,
+.state-card, .mech-card, .stage-card, .module-card {
+  transition:
+    transform var(--duration-slow) var(--ease-smooth-out),
+    box-shadow var(--duration-slow) var(--ease-smooth-out),
+    background-color var(--duration-slow) var(--ease-smooth-out);
+}
+.work-card-image { box-shadow: var(--shadow-rest); transition: box-shadow var(--duration-slow) var(--ease-smooth-out); }
+.work-card-image img { transition: transform var(--duration-very-slow) var(--ease-smooth-out); }
+
+/* Approach cards: soft tiles instead of a ruled grid */
+.approach-grid { gap: 16px; background: transparent; }
+.approach-card { background: #f5f5f5; border-radius: 8px; }
+
+/* "Read" arrow */
+.link-arrow { display: inline-block; transition: translate var(--duration-medium) var(--ease-smooth-out); }
+
+/* Built with code */
+.built-tile { transition: transform var(--duration-very-slow) var(--ease-smooth-out), box-shadow var(--duration-very-slow) var(--ease-smooth-out) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover { transform: translateY(var(--lift)); }
+  .work-card:hover .work-card-image { box-shadow: var(--shadow-raised); }
+  .work-card:hover .work-card-image img { transform: scale(1.04); }
+  .writing-card:hover,
+  .approach-card:hover,
+  .state-card:hover, .mech-card:hover, .stage-card:hover, .module-card:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-raised);
+  }
+  .approach-card:hover { background: #fff; }
+  .writing-card:hover .link-arrow { translate: var(--distance-micro) 0; }
+}
+
+/* ===== Press feedback ===== */
+.w-button, .site-header__cta, .built-arrow, .site-header__toggle { -webkit-tap-highlight-color: transparent; }
+.site-header__cta, .built-arrow {
+  transition:
+    scale var(--duration-quick) var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-smooth-out),
+    color var(--duration-fast) var(--ease-smooth-out) !important;
+}
+.w-button:active, .site-header__cta:active, .built-arrow:active, .site-header__toggle:active {
+  scale: var(--scale-medium);
+  transition-duration: var(--duration-micro) !important;
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .nav-indicator, .timeline-marker, .link-arrow, .work-card, .work-card-image,
+  .work-card-image img, .writing-card, .approach-card, .state-card, .mech-card, .stage-card,
+  .module-card, .built-tile, .site-header__cta, .built-arrow { transition: none !important; }
+  .site-header.is--open .site-header__menu { animation: none; }
+  .work-card:hover, .work-card:hover .work-card-image img, .writing-card:hover, .approach-card:hover,
+  .state-card:hover, .mech-card:hover, .stage-card:hover, .module-card:hover { transform: none; }
+  .w-button:active, .site-header__cta:active, .built-arrow:active, .site-header__toggle:active { scale: none; }
+  .experience-timeline::after { display: none; }
+}

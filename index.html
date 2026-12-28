@@ -386,9 +386,9 @@
         .built-viewport.is-sliding:hover .built-stack, .built-viewport.is-sliding:focus-within .built-stack, .built-arrow:focus-visible ~ .built-viewport .built-stack { animation-play-state: paused; }
         @media (hover: hover) { .built-slider:hover .built-viewport.is-sliding .built-stack { animation-play-state: paused; } }
         .built-slider { position: relative; }
-        .built-arrow { display: none; position: absolute; top: calc(50% - 54px); z-index: 2; width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; border: 1px solid #e5e5e5; border-radius: 50%; background: #fff; color: #0b0b0b; cursor: pointer; transition: background .3s, color .3s; }
-        .built-arrow.is--prev { left: 18px; }
-        .built-arrow.is--next { right: 18px; }
+        .built-arrow { display: none; position: absolute; top: calc(50% - 54px); z-index: 2; width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; border: none; border-radius: 50%; background: #fff; color: #0b0b0b; cursor: pointer; transition: background .3s, color .3s; }
+        .built-arrow.is--prev { left: max(18px, calc(50% - 742px)); }
+        .built-arrow.is--next { right: max(18px, calc(50% - 742px)); }
         .built-arrow:hover { background: #0b0b0b; color: #fff; }
         .built-slider.is-ready .built-arrow { display: flex; }
         @keyframes built-slide { to { transform: translateX(-50%); } }
@@ -495,7 +495,7 @@
             var from = animation.currentTime, start = performance.now();
             cancelAnimationFrame(frame);
             (function tick(now) {
-              var t = Math.min(1, Math.max(0, (now - start) / 450));
+              var t = Math.min(1, Math.max(0, (now - start) / 500));
               var time = from + shift * (1 - Math.pow(1 - t, 3));
               animation.currentTime = ((time % duration) + duration) % duration;
               if (t < 1) frame = requestAnimationFrame(tick);
@@ -608,13 +608,13 @@
             <p class="writing-card-tag">MEDIUM</p>
             <h3 class="writing-card-title">The feature WhatsApp deliberately chose not to build</h3>
             <p class="writing-card-description">A look at the product decisions behind what WhatsApp left out and why that restraint is the real design lesson.</p>
-            <a href="https://medium.com/@vaishsolanki22/the-feature-whatsapp-deliberately-chose-not-to-build-f7e0871ca7df" class="writing-card-link" target="_blank" rel="noopener">Read →</a>
+            <a href="https://medium.com/@vaishsolanki22/the-feature-whatsapp-deliberately-chose-not-to-build-f7e0871ca7df" class="writing-card-link" target="_blank" rel="noopener">Read <span class="link-arrow">→</span></a>
           </div>
           <div class="writing-card">
             <p class="writing-card-tag">MEDIUM</p>
             <h3 class="writing-card-title">The mindset framework every successful product team uses but never talks about</h3>
             <p class="writing-card-description">The quiet operating system behind great product teams, the shared mindset that shapes how they decide, ship and grow.</p>
-            <a href="https://medium.com/@vaishsolanki22/the-mindset-framework-every-successful-product-team-uses-but-never-talks-about-83a1db48c78d" class="writing-card-link" target="_blank" rel="noopener">Read →</a>
+            <a href="https://medium.com/@vaishsolanki22/the-mindset-framework-every-successful-product-team-uses-but-never-talks-about-83a1db48c78d" class="writing-card-link" target="_blank" rel="noopener">Read <span class="link-arrow">→</span></a>
           </div>
         </div>
       </div>
@@ -1953,6 +1953,8 @@
     })();
   </script>
   <script src="mobile-nav.js"></script>
+  <link rel="stylesheet" href="motion.css">
+  <script src="motion.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9815e3d6b0364190b24e8f61cda30648"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 
