@@ -294,6 +294,218 @@
             href="Vaishnavi__.pdf" download class="cta is--ghost no--mobile is-transition w-button">Download my resume</a></div>
       </div>
     </section>
+    <section class="work-section" id="work">
+      <div class="work-container">
+        <div class="work-header">
+          <p class="work-eyebrow">— Selected Work</p>
+          <h2 class="work-heading">Projects<span class="brand-dot"></span></h2>
+          <span class="title-underline"></span>
+          <!-- <p class="work-subtitle">A handful of recent collaborations across product, brand and the spaces in between.</p> -->
+          </div>
+        <div class="work-grid">
+          <a href="wallet.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project1.png" alt="TravelWallet: Three Wallets, One Trip" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">TravelWallet: Three Wallets, One Trip</h3>
+              <p class="work-card-description">Three mechanisms, one for each predictability tier, replacing the one-wallet-fits-all approach to corporate travel expenses.</p>
+              <p class="work-card-tag">Fintech • Corporate Travel</p>
+            </div>
+          </a>
+          <a href="driver.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project2.png" alt="Driver App: When the Customer Goes Missing" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">Driver App: When the Customer Goes Missing</h3>
+              <p class="work-card-description">Redesigning the driver app's pickup flow for when the customer goes missing, so the driver stops absorbing a cost that was never theirs.</p>
+              <p class="work-card-tag">MOBILE • Delivery • Driver Experience </p>
+            </div>
+          </a>
+          <a href="sales.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project3.png" alt="Never Let a Lead Go Cold" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">Sales App: Never Let a Lead Go Cold</h3>
+              <p class="work-card-description">A CRM where every call, demo, and follow-up logs itself, built so a lead can't quietly disappear from a sales executive's pipeline.</p>
+              <p class="work-card-tag">Sales • CRM • B2B </p>
+            </div>
+          </a>
+          <a href="ops_dashboard.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project4.png" alt="Transport Dashboard: 40 Trucks, One Screen" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">Transport Dashboard: 40 Trucks, One Screen</h3>
+              <p class="work-card-description">40 trucks, one WhatsApp group, zero visibility. This dashboard changed that.</p>
+              <p class="work-card-tag">Logistics • Fleet Management • B2B</p>
+            </div>
+          </a>
+          <a href="onechannel.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project6.webp" alt="One Channel Admin: Six Marketplaces, One Panel" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">One Channel Admin: Six Marketplaces, One Panel</h3>
+              <p class="work-card-description">Orders, customer messages, settlements and reports from Amazon, eBay, Walmart and more, run from a single admin instead of six seller panels.</p>
+              <p class="work-card-tag">E-commerce Ops • Multi-channel • B2B SaaS</p>
+            </div>
+          </a>
+          <a href="oneup.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project5.png" alt="OneUp: Tech News, Built Like a Feed" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">OneUp: Tech News, Built Like a Feed</h3>
+              <p class="work-card-description">A tech news app that borrows from social media, with stack-based interests, skimmable cards, and like, save and share on every story.</p>
+              <p class="work-card-tag">Mobile • Tech News • Community</p>
+            </div>
+          </a>
+          <a href="thoughtspeak.html" class="work-card" style="text-decoration: none; color: inherit;">
+            <div class="work-card-image">
+              <img src="project7.png" alt="Thought Speak: Reaching Out, Made Easier" loading="lazy">
+            </div>
+            <div class="work-card-content">
+              <h3 class="work-card-title">Thought Speak: Reaching Out, Made Easier</h3>
+              <p class="work-card-description">A website for finding the right psychologist by concern, language and price, then chatting or calling in one tap. Sign-up waits until you've chosen.</p>
+              <p class="work-card-tag">Web Design • Mental Health • Marketplace</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="built-section" id="built">
+      <style>
+        .built-section { padding: 112px 0; background: #fff; border-top: 1px solid #e5e5e5; font-family: 'Inter', sans-serif; overflow: hidden; }
+        .built-section .work-header { margin-bottom: 72px; }
+        .built-viewport { container-type: inline-size; overflow: hidden; width: calc(100% - 160px); max-width: 1340px; margin: 0 auto; padding: 24px 0 56px; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+        .built-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 0; }
+        .built-viewport.is-sliding .built-stack { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: built-slide var(--time) linear infinite; }
+        .built-viewport.is-sliding:hover .built-stack, .built-viewport.is-sliding:focus-within .built-stack, .built-arrow:focus-visible ~ .built-viewport .built-stack { animation-play-state: paused; }
+        @media (hover: hover) { .built-slider:hover .built-viewport.is-sliding .built-stack { animation-play-state: paused; } }
+        .built-slider { position: relative; }
+        .built-arrow { display: none; position: absolute; top: calc(50% - 54px); z-index: 2; width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; border: 1px solid #e5e5e5; border-radius: 50%; background: #fff; color: #0b0b0b; cursor: pointer; transition: background .3s, color .3s; }
+        .built-arrow.is--prev { left: 18px; }
+        .built-arrow.is--next { right: 18px; }
+        .built-arrow:hover { background: #0b0b0b; color: #fff; }
+        .built-slider.is-ready .built-arrow { display: flex; }
+        @keyframes built-slide { to { transform: translateX(-50%); } }
+        .built-card { flex: 0 0 20cqw; box-sizing: border-box; padding: 0 2.2cqw; font-size: 14px; line-height: 20px; text-align: center; text-decoration: none; color: inherit; }
+        .built-tile { display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #0b0b0b; transform: perspective(700px) rotateY(-32deg); box-shadow: 14px 22px 34px rgba(11,11,11,.18); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+        .built-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .built-card:hover .built-tile, .built-card:focus-visible .built-tile { transform: perspective(700px) rotateY(0deg) translateY(-14px) scale(1.06); box-shadow: 0 30px 44px rgba(11,11,11,.24); }
+        .built-name { line-height: 24px; font-family: 'Inter', sans-serif; display: block; margin-top: 28px; font-size: 18px; color: #0b0b0b; }
+        .built-desc { line-height: 18px; font-family: 'Inter', sans-serif; display: block; margin-top: 6px; font-size: 13px; color: #777; }
+        @media only screen and (max-width: 1100px) {
+          .built-viewport { width: calc(100% - 128px); }
+          .built-arrow.is--prev { left: 12px; }
+          .built-arrow.is--next { right: 12px; }
+          .built-card { flex-basis: 33.333cqw; }
+        }
+        @media only screen and (max-width: 768px) {
+          .built-section { padding: 60px 0; }
+          .built-viewport { width: calc(100% - 24px); padding: 8px 0 24px; }
+          .built-card { flex-basis: 50cqw; padding: 0 10px; }
+          .built-tile { transform: none; border-radius: 16px; box-shadow: 0 12px 22px rgba(11,11,11,.16); }
+          .built-name { margin-top: 14px; font-size: 16px; }
+          .built-slider.is-ready { padding-bottom: 48px; }
+          .built-arrow { top: auto; bottom: 0; }
+          .built-arrow.is--prev { left: calc(50% - 52px); }
+          .built-arrow.is--next { right: calc(50% - 52px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .built-tile { transition: none; }
+        }
+      </style>
+      <div class="work-container">
+        <div class="work-header">
+          <p class="work-eyebrow">— Experiments</p>
+          <h2 class="work-heading">Built with code<span class="brand-dot"></span></h2>
+          <span class="title-underline"></span>
+        </div>
+      </div>
+      <div class="built-slider">
+      <button type="button" class="built-arrow is--prev" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="built-arrow is--next" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="built-viewport">
+        <div class="built-stack">
+          <a class="built-card" href="https://event-horizon-olive.vercel.app/" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/event-horizon.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Event Horizon</span>
+            <span class="built-desc">Scroll journey through space</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/LkrV8moDft8L4MENxFa8Gp" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/meniscus.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Meniscus</span>
+            <span class="built-desc">Liquid glass music player</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/BmN7JwHtuVJ5ALXHWNNNap" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/clearing.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Redesign ChatGPT</span>
+            <span class="built-desc">Clearing, a calmer AI chat</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/AZyZUDA4jt7SoNqyKEtSKc" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/404.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">404: Not Found</span>
+            <span class="built-desc">Animated error page</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/MHdwpV4tpqv8a7Fm6Cr3Vn" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/meridian.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">AI Stock Dashboard</span>
+            <span class="built-desc">Talk to your portfolio</span>
+          </a>
+          <a class="built-card" href="https://claude.ai/artifact/Mx6sDU8yTm5gXr8FbjvSWy" target="_blank" rel="noopener">
+            <span class="built-tile"><img src="images/built/quote-chase.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="built-name">Quote Chase</span>
+            <span class="built-desc">Arcade game</span>
+          </a>
+        </div>
+      </div>
+      </div>
+      <script>
+        (function () {
+          var view = document.querySelector('.built-viewport');
+          if (!view || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var track = view.firstElementChild;
+          var cards = [].slice.call(track.children);
+          // Repeat the set until one half is wider than the screen, so the loop has no gap.
+          var repeats = Math.max(1, Math.ceil(Math.max(screen.width, window.innerWidth) / (cards.length * cards[0].offsetWidth)));
+          for (var n = 1; n < repeats * 2; n++) {
+            cards.forEach(function (card) {
+              var copy = card.cloneNode(true);
+              copy.setAttribute('aria-hidden', 'true');
+              copy.tabIndex = -1;
+              track.appendChild(copy);
+            });
+          }
+          view.classList.add('is-sliding');
+          view.style.setProperty('--time', (track.scrollWidth / 2 / 45) + 's');
+
+          // Arrows move the running loop back or forward by one card.
+          if (!track.getAnimations) return;
+          var slider = view.parentNode, frame;
+          slider.classList.add('is-ready');
+          function step(direction) {
+            var animation = track.getAnimations()[0];
+            if (!animation) return;
+            var duration = animation.effect.getTiming().duration;
+            var shift = direction * cards[0].offsetWidth * duration / (track.scrollWidth / 2);
+            var from = animation.currentTime, start = performance.now();
+            cancelAnimationFrame(frame);
+            (function tick(now) {
+              var t = Math.min(1, Math.max(0, (now - start) / 450));
+              var time = from + shift * (1 - Math.pow(1 - t, 3));
+              animation.currentTime = ((time % duration) + duration) % duration;
+              if (t < 1) frame = requestAnimationFrame(tick);
+            })(start);
+          }
+          slider.querySelector('.is--prev').addEventListener('click', function () { step(-1); });
+          slider.querySelector('.is--next').addEventListener('click', function () { step(1); });
+        })();
+      </script>
+    </section>
     <section class="experience-section" id="experience">
       <div class="experience-container">
 
@@ -384,183 +596,6 @@
       </div>
       </div>
     </section>
-    <section class="work-section" id="work">
-      <div class="work-container">
-        <div class="work-header">
-          <p class="work-eyebrow">— Selected Work</p>
-          <h2 class="work-heading">Projects<span class="brand-dot"></span></h2>
-          <span class="title-underline"></span>
-          <!-- <p class="work-subtitle">A handful of recent collaborations across product, brand and the spaces in between.</p> -->
-          </div>
-        <div class="work-grid">
-          <a href="wallet.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project1.png" alt="TravelWallet: Three Wallets, One Trip" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">TravelWallet: Three Wallets, One Trip</h3>
-              <p class="work-card-description">Three mechanisms, one for each predictability tier, replacing the one-wallet-fits-all approach to corporate travel expenses.</p>
-              <p class="work-card-tag">Fintech • Corporate Travel</p>
-            </div>
-          </a>
-          <a href="driver.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project2.png" alt="Driver App: When the Customer Goes Missing" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">Driver App: When the Customer Goes Missing</h3>
-              <p class="work-card-description">Redesigning the driver app's pickup flow for when the customer goes missing, so the driver stops absorbing a cost that was never theirs.</p>
-              <p class="work-card-tag">MOBILE • Delivery • Driver Experience </p>
-            </div>
-          </a>
-          <a href="sales.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project3.png" alt="Never Let a Lead Go Cold" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">Sales App: Never Let a Lead Go Cold</h3>
-              <p class="work-card-description">A CRM where every call, demo, and follow-up logs itself, built so a lead can't quietly disappear from a sales executive's pipeline.</p>
-              <p class="work-card-tag">Sales • CRM • B2B </p>
-            </div>
-          </a>
-          <a href="ops_dashboard.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project4.png" alt="Transport Dashboard: 40 Trucks, One Screen" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">Transport Dashboard: 40 Trucks, One Screen</h3>
-              <p class="work-card-description">40 trucks, one WhatsApp group, zero visibility. This dashboard changed that.</p>
-              <p class="work-card-tag">Logistics • Fleet Management • B2B</p>
-            </div>
-          </a>
-          <a href="onechannel.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project6.webp" alt="One Channel Admin: Six Marketplaces, One Panel" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">One Channel Admin: Six Marketplaces, One Panel</h3>
-              <p class="work-card-description">Orders, customer messages, settlements and reports from Amazon, eBay, Walmart and more, run from a single admin instead of six seller panels.</p>
-              <p class="work-card-tag">E-commerce Ops • Multi-channel • B2B SaaS</p>
-            </div>
-          </a>
-          <a href="oneup.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project5.png" alt="OneUp: Tech News, Built Like a Feed" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">OneUp: Tech News, Built Like a Feed</h3>
-              <p class="work-card-description">A tech news app that borrows from social media, with stack-based interests, skimmable cards, and like, save and share on every story.</p>
-              <p class="work-card-tag">Mobile • Tech News • Community</p>
-            </div>
-          </a>
-          <a href="thoughtspeak.html" class="work-card" style="text-decoration: none; color: inherit;">
-            <div class="work-card-image">
-              <img src="project7.png" alt="Thought Speak: Reaching Out, Made Easier" loading="lazy">
-            </div>
-            <div class="work-card-content">
-              <h3 class="work-card-title">Thought Speak: Reaching Out, Made Easier</h3>
-              <p class="work-card-description">A website for finding the right psychologist by concern, language and price, then chatting or calling in one tap. Sign-up waits until you've chosen.</p>
-              <p class="work-card-tag">Web Design • Mental Health • Marketplace</p>
-            </div>
-          </a>
-        </div>
-        <div class="work-footer">
-          <a href="/work" class="work-link">See all work →</a>
-        </div>
-      </div>
-    </section>
-    <section class="built-section" id="built">
-      <style>
-        .built-section { padding: 112px 0; background: #fff; border-top: 1px solid #e5e5e5; font-family: 'Inter', sans-serif; overflow: hidden; }
-        .built-section .work-header { margin-bottom: 72px; }
-        .built-viewport { container-type: inline-size; overflow: hidden; width: calc(100% - 160px); max-width: 1340px; margin: 0 auto; padding: 24px 0 56px; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
-        .built-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 0; }
-        .built-viewport.is-sliding .built-stack { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: built-slide var(--time) linear infinite; }
-        .built-viewport.is-sliding:hover .built-stack, .built-viewport.is-sliding:focus-within .built-stack { animation-play-state: paused; }
-        @keyframes built-slide { to { transform: translateX(-50%); } }
-        .built-card { flex: 0 0 20cqw; box-sizing: border-box; padding: 0 2.2cqw; font-size: 14px; line-height: 20px; text-align: center; text-decoration: none; color: inherit; }
-        .built-tile { display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #0b0b0b; transform: perspective(700px) rotateY(-32deg); box-shadow: 14px 22px 34px rgba(11,11,11,.18); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
-        .built-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .built-card:hover .built-tile, .built-card:focus-visible .built-tile { transform: perspective(700px) rotateY(0deg) translateY(-14px) scale(1.06); box-shadow: 0 30px 44px rgba(11,11,11,.24); }
-        .built-name { line-height: 24px; font-family: 'Inter', sans-serif; display: block; margin-top: 28px; font-size: 18px; color: #0b0b0b; }
-        .built-desc { line-height: 18px; font-family: 'Inter', sans-serif; display: block; margin-top: 6px; font-size: 13px; color: #777; }
-        @media only screen and (max-width: 1100px) {
-          .built-viewport { width: calc(100% - 60px); }
-          .built-card { flex-basis: 33.333cqw; }
-        }
-        @media only screen and (max-width: 768px) {
-          .built-section { padding: 60px 0; }
-          .built-viewport { width: calc(100% - 24px); padding: 8px 0 24px; }
-          .built-card { flex-basis: 50cqw; padding: 0 10px; }
-          .built-tile { transform: none; border-radius: 16px; box-shadow: 0 12px 22px rgba(11,11,11,.16); }
-          .built-name { margin-top: 14px; font-size: 16px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .built-tile { transition: none; }
-        }
-      </style>
-      <div class="work-container">
-        <div class="work-header">
-          <p class="work-eyebrow">— Experiments</p>
-          <h2 class="work-heading">Built with code<span class="brand-dot"></span></h2>
-          <span class="title-underline"></span>
-        </div>
-      </div>
-      <div class="built-viewport">
-        <div class="built-stack">
-          <a class="built-card" href="https://event-horizon-olive.vercel.app/" target="_blank" rel="noopener">
-            <span class="built-tile"><img src="images/built/event-horizon.jpg" alt="" width="800" height="800" loading="lazy"></span>
-            <span class="built-name">Event Horizon</span>
-            <span class="built-desc">Scroll journey through space</span>
-          </a>
-          <a class="built-card" href="https://claude.ai/artifact/LkrV8moDft8L4MENxFa8Gp" target="_blank" rel="noopener">
-            <span class="built-tile"><img src="images/built/meniscus.jpg" alt="" width="800" height="800" loading="lazy"></span>
-            <span class="built-name">Meniscus</span>
-            <span class="built-desc">Liquid glass music player</span>
-          </a>
-          <a class="built-card" href="https://claude.ai/artifact/BmN7JwHtuVJ5ALXHWNNNap" target="_blank" rel="noopener">
-            <span class="built-tile"><img src="images/built/clearing.jpg" alt="" width="800" height="800" loading="lazy"></span>
-            <span class="built-name">Redesign ChatGPT</span>
-            <span class="built-desc">Clearing, a calmer AI chat</span>
-          </a>
-          <a class="built-card" href="https://claude.ai/artifact/AZyZUDA4jt7SoNqyKEtSKc" target="_blank" rel="noopener">
-            <span class="built-tile"><img src="images/built/404.jpg" alt="" width="800" height="800" loading="lazy"></span>
-            <span class="built-name">404: Not Found</span>
-            <span class="built-desc">Animated error page</span>
-          </a>
-          <a class="built-card" href="https://claude.ai/artifact/MHdwpV4tpqv8a7Fm6Cr3Vn" target="_blank" rel="noopener">
-            <span class="built-tile"><img src="images/built/meridian.jpg" alt="" width="800" height="800" loading="lazy"></span>
-            <span class="built-name">AI Stock Dashboard</span>
-            <span class="built-desc">Talk to your portfolio</span>
-          </a>
-          <a class="built-card" href="https://claude.ai/artifact/Mx6sDU8yTm5gXr8FbjvSWy" target="_blank" rel="noopener">
-            <span class="built-tile"><img src="images/built/quote-chase.jpg" alt="" width="800" height="800" loading="lazy"></span>
-            <span class="built-name">Quote Chase</span>
-            <span class="built-desc">Arcade game</span>
-          </a>
-        </div>
-      </div>
-      <script>
-        (function () {
-          var view = document.querySelector('.built-viewport');
-          if (!view || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var track = view.firstElementChild;
-          var cards = [].slice.call(track.children);
-          // Repeat the set until one half is wider than the screen, so the loop has no gap.
-          var repeats = Math.max(1, Math.ceil(Math.max(screen.width, window.innerWidth) / (cards.length * cards[0].offsetWidth)));
-          for (var n = 1; n < repeats * 2; n++) {
-            cards.forEach(function (card) {
-              var copy = card.cloneNode(true);
-              copy.setAttribute('aria-hidden', 'true');
-              copy.tabIndex = -1;
-              track.appendChild(copy);
-            });
-          }
-          view.classList.add('is-sliding');
-          view.style.setProperty('--time', (track.scrollWidth / 2 / 45) + 's');
-        })();
-      </script>
-    </section>
     <section class="writing-section" id="writing">
       <div class="writing-container">
         <div class="writing-header">
@@ -573,13 +608,13 @@
             <p class="writing-card-tag">MEDIUM</p>
             <h3 class="writing-card-title">The feature WhatsApp deliberately chose not to build</h3>
             <p class="writing-card-description">A look at the product decisions behind what WhatsApp left out and why that restraint is the real design lesson.</p>
-            <a href="https://medium.com/@vaishsolanki22/the-feature-whatsapp-deliberately-chose-not-to-build-f7e0871ca7df" class="writing-card-link">Read →</a>
+            <a href="https://medium.com/@vaishsolanki22/the-feature-whatsapp-deliberately-chose-not-to-build-f7e0871ca7df" class="writing-card-link" target="_blank" rel="noopener">Read →</a>
           </div>
           <div class="writing-card">
             <p class="writing-card-tag">MEDIUM</p>
             <h3 class="writing-card-title">The mindset framework every successful product team uses but never talks about</h3>
             <p class="writing-card-description">The quiet operating system behind great product teams, the shared mindset that shapes how they decide, ship and grow.</p>
-            <a href="https://medium.com/@vaishsolanki22/the-mindset-framework-every-successful-product-team-uses-but-never-talks-about-83a1db48c78d" class="writing-card-link">Read →</a>
+            <a href="https://medium.com/@vaishsolanki22/the-mindset-framework-every-successful-product-team-uses-but-never-talks-about-83a1db48c78d" class="writing-card-link" target="_blank" rel="noopener">Read →</a>
           </div>
         </div>
       </div>
@@ -704,7 +739,8 @@
     /* Experience Section Styles */
     .experience-section {
       padding: 112px 0;
-      background: #f5f5f5;
+      background: #ffffff;
+      border-top: 1px solid #e5e5e5;
     }
 
     .experience-container {
@@ -1013,7 +1049,6 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 40px;
-      margin-bottom: 48px;
     }
 
     .work-card {
@@ -1076,26 +1111,8 @@
       font-family: 'Inter', sans-serif;
     }
 
-    .work-footer {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
 
-    .work-link {
-      font-size: 16px;
-      line-height: 1.5;
-      letter-spacing: 0.02em;
-      color: #0b0b0b;
-      text-decoration: none;
-      font-weight: 400;
-      font-family: 'Inter', sans-serif;
-      transition: color 0.3s ease;
-    }
 
-    .work-link:hover {
-      color: #ff6b6b;
-    }
 
     /* Work Section Responsive Design */
     @media only screen and (max-width: 1024px) {
@@ -1189,9 +1206,6 @@
         font-size: 16px;
       }
 
-      .work-link {
-        font-size: 14px;
-      }
     }
 
     /* Writing Section Styles */
